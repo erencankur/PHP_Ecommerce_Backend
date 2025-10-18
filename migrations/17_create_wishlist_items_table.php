@@ -1,0 +1,14 @@
+<?php
+global $mysqli;
+$mysqli->query("CREATE TABLE WISHLIST_ITEMS (
+    wishlist_item_id INT AUTO_INCREMENT PRIMARY KEY,
+    wishlist_id INT,
+    product_id INT,
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP NULL,
+    FOREIGN KEY (wishlist_id) REFERENCES WISHLISTS(wishlist_id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES PRODUCTS(product_id) ON DELETE CASCADE
+);");
+?>

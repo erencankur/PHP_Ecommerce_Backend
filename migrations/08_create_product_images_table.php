@@ -1,0 +1,13 @@
+<?php
+global $mysqli;
+$mysqli->query("CREATE TABLE PRODUCT_IMAGES (
+    image_id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT,
+    url VARCHAR(255),
+    alt_text VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP NULL,
+    FOREIGN KEY (product_id) REFERENCES PRODUCTS(product_id) ON DELETE CASCADE
+);");
+?>

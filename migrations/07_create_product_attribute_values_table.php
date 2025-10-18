@@ -1,0 +1,14 @@
+<?php
+global $mysqli;
+$mysqli->query("CREATE TABLE PRODUCT_ATTRIBUTE_VALUES (
+    pav_id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT,
+    attribute_id INT,
+    value VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP NULL,
+    FOREIGN KEY (product_id) REFERENCES PRODUCTS(product_id) ON DELETE CASCADE,
+    FOREIGN KEY (attribute_id) REFERENCES CATEGORY_ATTRIBUTES(attribute_id) ON DELETE CASCADE
+);");
+?>
