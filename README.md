@@ -5,7 +5,7 @@ PDO prepared statements, stateless JWT auth, and a PSR-11 DI container.
 
 > Development plan and phases: see [roadmap.md](roadmap.md).
 
-## Status — Faz 1 + Phase 2 Catalog Slice ✅
+## Status — Phase 1 + Phase 2 Catalog Slice ✅
 
 - Front controller + middleware pipeline (Error boundary → CORS → Rate limit → Auth)
 - PDO persistence with the Repository pattern (no string-interpolated SQL)
