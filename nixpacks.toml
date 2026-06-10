@@ -1,0 +1,27 @@
+# ──────────────────────────────────────────────────────────────
+# Nixpacks configuration — alternative to the Dockerfile.
+# Coolify can build this project with Nixpacks instead of Docker.
+# ──────────────────────────────────────────────────────────────
+
+providers = ["php"]
+
+[variables]
+NIXPACKS_PHP_ROOT_DIR = "/app/public"
+APP_ENV = "production"
+
+[phases.setup]
+nixPkgs = ["php82", "php82Packages.composer", "nginx"]
+
+[phases.install]
+cmds = [
+  "composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist",
+]
+
+[phases.build]
+cmds = [
+  "mkdir -p storage/logs storage/cache",
+  "chmod -R 775 storage",
+]
+
+[start]
+cmd = "php -S 0.0.0.0:8080 -t public public/index.php"
